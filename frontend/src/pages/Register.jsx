@@ -34,7 +34,6 @@ export default function Register() {
                         onChange={e => setForm({...form, role:e.target.value})}>
                     <option value="PATIENT">Patient</option>
                     <option value="DOCTOR">Doctor</option>
-                    <option value="ADMIN">Admin</option>
                 </select>
                 <button style={styles.button} onClick={handleRegister}>Register</button>
             </div>

@@ -6,6 +6,7 @@ import com.google.api.services.calendar.model.Event;
 import com.google.api.services.calendar.model.EventAttendee;
 import com.google.api.services.calendar.model.EventDateTime;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -18,7 +19,9 @@ import java.util.Arrays;
 @RequiredArgsConstructor
 public class CalenderService {
 
-    private final Calendar googleCalendarService;
+    // null when google.calendar.enabled=false
+    @Autowired(required = false)
+    private Calendar googleCalendarService;
 
     public String createCalendarEvent(String patientEmail,
                                       String doctorEmail,
@@ -26,6 +29,7 @@ public class CalenderService {
                                       LocalDate date,
                                       LocalTime startTime,
                                       LocalTime endTime) {
+        if (googleCalendarService == null) return null;
         try {
             ZonedDateTime start = ZonedDateTime.of(date, startTime, ZoneId.systemDefault());
             ZonedDateTime end = ZonedDateTime.of(date, endTime, ZoneId.systemDefault());
@@ -61,6 +65,7 @@ public class CalenderService {
     }
 
     public void deleteCalendarEvent(String eventId) {
+        if (googleCalendarService == null) return;
         try {
             googleCalendarService.events().delete("primary", eventId).execute();
         } catch (Exception e) {

@@ -1,5 +1,6 @@
 package com.navneet.health.service;
 import com.navneet.health.config.JwtUtil;
+import com.navneet.health.entity.Role;
 import com.navneet.health.entity.User;
 import com.navneet.health.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,11 @@ public class UserService {
         if(userRepository.findByEmail(user.getEmail()).isPresent()) {
             throw new RuntimeException("Email already registered");
         }
+        if (user.getRole() == Role.ADMIN) {
+            throw new RuntimeException("Admin accounts cannot be registered");
+        }
+        if (user.getRole() == null) user.setRole(Role.PATIENT);
+        user.setId(null);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
